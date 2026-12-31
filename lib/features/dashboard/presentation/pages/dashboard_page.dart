@@ -2,14 +2,85 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/cyber_card.dart';
 import '../../../../core/widgets/security_badge.dart';
+import '../../domain/entities/security_tip.dart';
+import '../widgets/feature_card.dart';
+import '../widgets/tip_card.dart';
 
-class DashboardPage extends StatelessWidget {
+class _DashboardFeature {
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color accent;
+
+  const _DashboardFeature({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.accent,
+  });
+}
+
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
   @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+  int _selectedNavIndex = 0;
+
+  static const List<_DashboardFeature> _features = [
+    _DashboardFeature(
+      title: 'Breach Scanner',
+      subtitle: 'Check emails & domains for leaks',
+      icon: Icons.radar_rounded,
+      accent: AppTheme.lightBlue,
+    ),
+    _DashboardFeature(
+      title: 'Password Check',
+      subtitle: 'Measure password strength & reuse',
+      icon: Icons.lock_outline_rounded,
+      accent: AppTheme.safeGreen,
+    ),
+    _DashboardFeature(
+      title: 'Phishing Guard',
+      subtitle: 'Inspect suspicious URLs & links',
+      icon: Icons.phishing_rounded,
+      accent: AppTheme.warningAmber,
+    ),
+    _DashboardFeature(
+      title: 'Threat Alerts',
+      subtitle: 'View live exposure notifications',
+      icon: Icons.notifications_active_outlined,
+      accent: AppTheme.criticalRed,
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final normalizedQuery = _query.trim().toLowerCase();
+    final filteredFeatures = _features.where((f) {
+      if (normalizedQuery.isEmpty) return true;
+      return f.title.toLowerCase().contains(normalizedQuery) ||
+          f.subtitle.toLowerCase().contains(normalizedQuery);
+    }).toList();
+
+    final filteredTips = SecurityTip.defaults.where((t) {
+      if (normalizedQuery.isEmpty) return true;
+      return t.title.toLowerCase().contains(normalizedQuery) ||
+          t.description.toLowerCase().contains(normalizedQuery);
+    }).toList();
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -55,44 +126,33 @@ class DashboardPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildHeroBanner(),
-                      const SizedBox(height: 20),
-                      GridView.count(
-                        crossAxisCount: crossAxisCount,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        childAspectRatio: isWide ? 1.4 : 1.5,
-                        children: const [
-                          _StatTile(
-                            label: 'Protected Accounts',
-                            value: '12',
-                            icon: Icons.verified_user_outlined,
-                            accent: AppTheme.lightBlue,
+                      const SizedBox(height: 16),
+                      TextField(
+                        controller: _searchController,
+                        onChanged: (value) => setState(() => _query = value),
+                        decoration: InputDecoration(
+                          hintText: 'Search tools or cybersecurity tips...',
+                          prefixIcon: const Icon(
+                            Icons.search_rounded,
+                            color: AppTheme.lightBlue,
                           ),
-                          _StatTile(
-                            label: 'Breaches Found',
-                            value: '2',
-                            icon: Icons.warning_amber_rounded,
-                            accent: AppTheme.warningAmber,
-                          ),
-                          _StatTile(
-                            label: 'Password Health',
-                            value: '84%',
-                            icon: Icons.lock_outline_rounded,
-                            accent: AppTheme.safeGreen,
-                          ),
-                          _StatTile(
-                            label: 'Last Scan',
-                            value: '2m ago',
-                            icon: Icons.radar_rounded,
-                            accent: AppTheme.lightBlueSoft,
-                          ),
-                        ],
+                          suffixIcon: _query.isNotEmpty
+                              ? IconButton(
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _query = '');
+                                  },
+                                  icon: const Icon(
+                                    Icons.close_rounded,
+                                    color: AppTheme.textMuted,
+                                  ),
+                                )
+                              : null,
+                        ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
                       const Text(
-                        'Recent Security Alerts',
+                        'Security Tools',
                         style: TextStyle(
                           color: AppTheme.white,
                           fontSize: 18,
@@ -100,29 +160,62 @@ class DashboardPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      const _AlertTile(
-                        title: 'Email Exposure Detected',
-                        subtitle: 'user@example.com found in a 2024 data dump',
-                        badge: 'High Risk',
-                        type: SecurityBadgeType.critical,
-                        icon: Icons.mail_outline_rounded,
+                      if (filteredFeatures.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            'No matching tools found.',
+                            style: TextStyle(color: AppTheme.textMuted),
+                          ),
+                        )
+                      else
+                        GridView.builder(
+                          itemCount: filteredFeatures.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: crossAxisCount,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: isWide ? 1.25 : 1.15,
+                          ),
+                          itemBuilder: (context, index) {
+                            final feature = filteredFeatures[index];
+                            return FeatureCard(
+                              title: feature.title,
+                              subtitle: feature.subtitle,
+                              icon: feature.icon,
+                              accent: feature.accent,
+                              onTap: () {},
+                            );
+                          },
+                        ),
+                      const SizedBox(height: 24),
+                      const Text(
+                        'Cybersecurity Tips',
+                        style: TextStyle(
+                          color: AppTheme.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                      const SizedBox(height: 10),
-                      const _AlertTile(
-                        title: 'Weak Password Flagged',
-                        subtitle: 'Reused password across 3 connected services',
-                        badge: 'Warning',
-                        type: SecurityBadgeType.warning,
-                        icon: Icons.key_off_outlined,
-                      ),
-                      const SizedBox(height: 10),
-                      const _AlertTile(
-                        title: 'Real-Time Monitor Active',
-                        subtitle: 'All monitored domains are up to date',
-                        badge: 'Protected',
-                        type: SecurityBadgeType.safe,
-                        icon: Icons.check_circle_outline_rounded,
-                      ),
+                      const SizedBox(height: 12),
+                      if (filteredTips.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            'No matching tips found.',
+                            style: TextStyle(color: AppTheme.textMuted),
+                          ),
+                        )
+                      else
+                        ...filteredTips.map(
+                          (tip) => Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: TipCard(tip: tip),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -130,6 +223,42 @@ class DashboardPage extends StatelessWidget {
             );
           },
         ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: AppTheme.navySurface,
+        indicatorColor: AppTheme.lightBlue.withOpacity(0.2),
+        selectedIndex: _selectedNavIndex,
+        onDestinationSelected: (index) {
+          setState(() => _selectedNavIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded, color: AppTheme.lightBlue),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.radar_outlined),
+            selectedIcon: Icon(Icons.radar_rounded, color: AppTheme.lightBlue),
+            label: 'Scanner',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.notifications_none_rounded),
+            selectedIcon: Icon(
+              Icons.notifications_rounded,
+              color: AppTheme.lightBlue,
+            ),
+            label: 'Alerts',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(
+              Icons.settings_rounded,
+              color: AppTheme.lightBlue,
+            ),
+            label: 'Settings',
+          ),
+        ],
       ),
     );
   }
@@ -189,117 +318,6 @@ class DashboardPage extends StatelessWidget {
             icon: const Icon(Icons.radar_rounded, size: 18),
             label: const Text('Run Quick Scan'),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  final String label;
-  final String value;
-  final IconData icon;
-  final Color accent;
-
-  const _StatTile({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.accent,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return CyberCard(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Icon(icon, color: accent, size: 22),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: const TextStyle(
-                  color: AppTheme.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppTheme.textMuted,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AlertTile extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String badge;
-  final SecurityBadgeType type;
-  final IconData icon;
-
-  const _AlertTile({
-    required this.title,
-    required this.subtitle,
-    required this.badge,
-    required this.type,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return CyberCard(
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppTheme.navyLight,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: AppTheme.lightBlue, size: 22),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: AppTheme.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: AppTheme.textMuted,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          SecurityBadge(label: badge, type: type),
         ],
       ),
     );
