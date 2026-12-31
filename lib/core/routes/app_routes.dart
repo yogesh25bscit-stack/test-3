@@ -11,6 +11,7 @@ import '../../features/quiz/presentation/pages/quiz_page.dart';
 import '../../features/response/presentation/pages/breach_response_page.dart';
 import '../../features/risk_assessment/presentation/pages/risk_assessment_page.dart';
 import '../../features/scenarios/presentation/pages/scenarios_page.dart';
+import '../../features/search/presentation/pages/global_search_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 
 class AppRoutes {
@@ -28,6 +29,7 @@ class AppRoutes {
   static const String learningCenter = '/learning-center';
   static const String scenarios = '/scenarios';
   static const String quiz = '/quiz';
+  static const String search = '/search';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -42,5 +44,6 @@ class AppRoutes {
         learningCenter: (context) => const LearningCenterPage(),
         scenarios: (context) => const ScenariosPage(),
         quiz: (context) => const QuizPage(),
+        search: (context) => const GlobalSearchPage(),
       };
 }
