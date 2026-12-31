@@ -5,6 +5,7 @@ import '../../features/awareness/presentation/pages/breach_awareness_page.dart';
 import '../../features/breach_types/presentation/pages/breach_types_page.dart';
 import '../../features/cloud_backup/presentation/pages/cloud_backup_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../features/help_center/presentation/pages/help_center_page.dart';
 import '../../features/learning_center/presentation/pages/learning_center_page.dart';
 import '../../features/legal_awareness/presentation/pages/legal_awareness_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
@@ -38,6 +39,7 @@ class AppRoutes {
   static const String reports = '/reports';
   static const String cloudBackup = '/cloud-backup';
   static const String privacySettings = '/privacy-settings';
+  static const String helpCenter = '/help-center';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -57,5 +59,6 @@ class AppRoutes {
         reports: (context) => const PdfReportPage(),
         cloudBackup: (context) => const CloudBackupPage(),
         privacySettings: (context) => const PrivacySettingsPage(),
+        helpCenter: (context) => const HelpCenterPage(),
       };
 }
