@@ -45,7 +45,7 @@ class _SplashPageState extends State<SplashPage>
 
     _navigationTimer = Timer(const Duration(milliseconds: 2400), () {
       if (mounted) {
-        Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+        Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
       }
     });
   }
