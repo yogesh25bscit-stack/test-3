@@ -15,6 +15,7 @@ import '../../features/response/presentation/pages/breach_response_page.dart';
 import '../../features/risk_assessment/presentation/pages/risk_assessment_page.dart';
 import '../../features/scenarios/presentation/pages/scenarios_page.dart';
 import '../../features/search/presentation/pages/global_search_page.dart';
+import '../../features/settings/presentation/pages/privacy_settings_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 
 class AppRoutes {
@@ -36,6 +37,7 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String reports = '/reports';
   static const String cloudBackup = '/cloud-backup';
+  static const String privacySettings = '/privacy-settings';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -54,5 +56,6 @@ class AppRoutes {
         notifications: (context) => const NotificationsPage(),
         reports: (context) => const PdfReportPage(),
         cloudBackup: (context) => const CloudBackupPage(),
+        privacySettings: (context) => const PrivacySettingsPage(),
       };
 }
