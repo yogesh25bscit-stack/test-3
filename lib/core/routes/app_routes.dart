@@ -6,6 +6,7 @@ import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/legal_awareness/presentation/pages/legal_awareness_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/response/presentation/pages/breach_response_page.dart';
+import '../../features/risk_assessment/presentation/pages/risk_assessment_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 
 class AppRoutes {
@@ -18,6 +19,7 @@ class AppRoutes {
   static const String breachTypes = '/breach-types';
   static const String legalAwareness = '/legal-awareness';
   static const String response = '/response';
+  static const String riskAssessment = '/risk-assessment';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -27,5 +29,6 @@ class AppRoutes {
         breachTypes: (context) => const BreachTypesPage(),
         legalAwareness: (context) => const LegalAwarenessPage(),
         response: (context) => const BreachResponsePage(),
+        riskAssessment: (context) => const RiskAssessmentPage(),
       };
 }
