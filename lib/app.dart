@@ -13,7 +13,7 @@ class BreachlyApp extends StatelessWidget {
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      initialRoute: AppRoutes.dashboard,
+      initialRoute: AppRoutes.splash,
       routes: AppRoutes.routes,
     );
   }
