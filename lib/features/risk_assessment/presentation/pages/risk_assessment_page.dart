@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/cyber_card.dart';
 import '../../../../core/widgets/security_badge.dart';
@@ -91,10 +92,27 @@ class _RiskAssessmentPageState extends State<RiskAssessmentPage> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    OutlinedButton.icon(
-                      onPressed: _resetQuiz,
-                      icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: const Text('Retake Assessment'),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 8,
+                      children: [
+                        ElevatedButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).pushNamed(
+                              AppRoutes.actionPlan,
+                              arguments: _result!.level,
+                            );
+                          },
+                          icon: const Icon(Icons.playlist_add_check_rounded,
+                              size: 18),
+                          label: const Text('View Action Plan'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: _resetQuiz,
+                          icon: const Icon(Icons.refresh_rounded, size: 18),
+                          label: const Text('Retake'),
+                        ),
+                      ],
                     ),
                   ],
                 ),

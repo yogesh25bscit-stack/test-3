@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/action_plan/presentation/pages/action_plan_page.dart';
 import '../../features/awareness/presentation/pages/breach_awareness_page.dart';
 import '../../features/breach_types/presentation/pages/breach_types_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -20,6 +21,7 @@ class AppRoutes {
   static const String legalAwareness = '/legal-awareness';
   static const String response = '/response';
   static const String riskAssessment = '/risk-assessment';
+  static const String actionPlan = '/action-plan';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -30,5 +32,6 @@ class AppRoutes {
         legalAwareness: (context) => const LegalAwarenessPage(),
         response: (context) => const BreachResponsePage(),
         riskAssessment: (context) => const RiskAssessmentPage(),
+        actionPlan: (context) => const ActionPlanPage(),
       };
 }
