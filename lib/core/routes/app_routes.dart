@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/awareness/presentation/pages/breach_awareness_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -10,10 +11,12 @@ class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
   static const String dashboard = '/dashboard';
+  static const String awareness = '/awareness';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
         onboarding: (context) => const OnboardingPage(),
         dashboard: (context) => const DashboardPage(),
+        awareness: (context) => const BreachAwarenessPage(),
       };
 }
