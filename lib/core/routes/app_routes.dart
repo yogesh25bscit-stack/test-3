@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../features/action_plan/presentation/pages/action_plan_page.dart';
 import '../../features/awareness/presentation/pages/breach_awareness_page.dart';
 import '../../features/breach_types/presentation/pages/breach_types_page.dart';
+import '../../features/cloud_backup/presentation/pages/cloud_backup_page.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/learning_center/presentation/pages/learning_center_page.dart';
 import '../../features/legal_awareness/presentation/pages/legal_awareness_page.dart';
@@ -34,6 +35,7 @@ class AppRoutes {
   static const String search = '/search';
   static const String notifications = '/notifications';
   static const String reports = '/reports';
+  static const String cloudBackup = '/cloud-backup';
 
   static Map<String, WidgetBuilder> get routes => {
         splash: (context) => const SplashPage(),
@@ -51,5 +53,6 @@ class AppRoutes {
         search: (context) => const GlobalSearchPage(),
         notifications: (context) => const NotificationsPage(),
         reports: (context) => const PdfReportPage(),
+        cloudBackup: (context) => const CloudBackupPage(),
       };
 }
